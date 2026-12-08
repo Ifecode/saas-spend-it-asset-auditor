@@ -2,7 +2,7 @@ import {
   CURRENCIES,
   INITIAL_SUBSCRIPTIONS,
   INITIAL_ASSETS
-} from "./data.js?v=1";
+} from "./data.js?v=2";
 
 const STORAGE_KEY = "saas_audit_studio_v1";
 
