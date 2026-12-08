@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS License &amp; IT Asset Audit Studio</title>
+  <meta name="description" content="Client-side SaaS license waste auditor, IT hardware asset register, and executive Finance cost-recovery brief studio built by Ifeoluwa Aluko." />
+  <meta name="theme-color" content="#F5F5F7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="1.8" />
+            <path d="M7 10.5H17M7 14.5H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">SaaS &amp; Asset Audit Studio</span>
+          <span class="brand-meta">Client-side ITAM and spend recovery</span>
+        </div>
+      </div>
+
+      <nav class="segmented-tabs" role="tablist" aria-label="Audit workspace sections">
+        <button id="tab-audit" class="seg-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-audit">License Audit</button>
+        <button id="tab-assets" class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-assets">Asset Register</button>
+        <button id="tab-brief" class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-brief">Finance Brief</button>
+        <button id="tab-guide" class="seg-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-guide">How to Use</button>
+      </nav>
+
+      <div class="header-controls">
+        <label class="currency-control" for="currency-select">
+          <span class="sr-only">Display currency</span>
+          <select id="currency-select" name="currency" aria-label="Display currency">
+            <option value="USD">USD ($)</option>
+            <option value="NGN">NGN (₦)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="EUR">EUR (€)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="workspace-shell">
+    <section class="hero-strip" aria-labelledby="page-title">
+      <div class="hero-text">
+        <h1 id="page-title">Reclaim unused software spend and track IT hardware</h1>
+        <p class="hero-subtitle">
+          Audit licensed seats against real usage, manage device offboarding and warranty risk, and prepare a clean cost-recovery brief for Finance.
+          <button id="btn-open-guide" class="inline-link-btn" type="button">New here? Read the 2-minute guide</button>
+        </p>
+      </div>
+      <div id="status-toast" class="status-toast" aria-live="polite" role="status"></div>
+    </section>
+
+    <!-- PANEL 1: SAAS LICENSE AUDIT -->
+    <section id="panel-audit" class="tab-panel" role="tabpanel" aria-labelledby="tab-audit">
+      <div class="kpi-grid" aria-label="Software license summary metrics">
+        <article class="metric-card">
+          <span class="metric-label">Monthly Software Spend</span>
+          <strong id="kpi-monthly-spend" class="metric-value">$0</strong>
+          <span class="metric-note">Total active contract commitment</span>
+        </article>
+        <article class="metric-card metric-card-alert">
+          <span class="metric-label">Recoverable Monthly Waste</span>
+          <strong id="kpi-monthly-waste" class="metric-value text-danger">$0</strong>
+          <span class="metric-note">Idle seats billing without usage</span>
+        </article>
+        <article class="metric-card metric-card-good">
+          <span class="metric-label">Projected Annual Savings</span>
+          <strong id="kpi-annual-savings" class="metric-value text-good">$0</strong>
+          <span class="metric-note">Annualized run-rate if reclaimed</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Fleet Seat Utilization</span>
+          <strong id="kpi-utilization" class="metric-value">0%</strong>
+          <span class="metric-note">Active seats divided by paid seats</span>
+        </article>
+      </div>
+
+      <article class="sheet-card efficiency-card">
+        <div class="sheet-header-row">
+          <div>
+            <h2>Spend Efficiency Breakdown</h2>
+            <p class="sheet-subtitle">Live partition of monthly spend across active seats, low-utilization headroom, and idle waste.</p>
+          </div>
+          <div id="reclaimed-banner" class="reclaimed-pill" aria-live="polite">No seats reclaimed in this session yet</div>
+        </div>
+
+        <div id="efficiency-bar" class="efficiency-bar" role="img" aria-label="Monthly SaaS spend efficiency partition">
+          <div id="seg-active" class="eff-seg eff-active" style="width: 70%"></div>
+          <div id="seg-underused" class="eff-seg eff-underused" style="width: 15%"></div>
+          <div id="seg-waste" class="eff-seg eff-waste" style="width: 15%"></div>
+        </div>
+
+        <div class="efficiency-legend">
+          <div class="legend-item">
+            <span class="legend-dot dot-active" aria-hidden="true"></span>
+            <span class="legend-text">Active Utilization: <strong id="legend-active">$0</strong></span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot dot-underused" aria-hidden="true"></span>
+            <span class="legend-text">Review Candidate (&lt;75% used): <strong id="legend-underused">$0</strong></span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot dot-waste" aria-hidden="true"></span>
+            <span class="legend-text">Idle Seat Waste: <strong id="legend-waste">$0</strong></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="sheet-card">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <label class="field-compact">
+              <span class="sr-only">Search subscriptions</span>
+              <input id="audit-search" name="auditSearch" type="search" autocomplete="off" placeholder="Search tool, vendor, or note…" />
+            </label>
+            <label class="field-compact">
+              <span class="sr-only">Filter by department</span>
+              <select id="audit-dept-filter" name="auditDept">
+                <option value="all">All Departments</option>
+              </select>
+            </label>
+            <label class="field-compact">
+              <span class="sr-only">Filter by utilization status</span>
+              <select id="audit-status-filter" name="auditStatus">
+                <option value="all">All Health States</option>
+                <option value="waste">Has Idle Seats</option>
+                <option value="underused">Underutilized (&lt;75%)</option>
+                <option value="healthy">Optimal (90%+ Used)</option>
+              </select>
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-toggle-add-sub" class="btn btn-primary" type="button">Add subscription</button>
+            <button id="btn-import-csv" class="btn btn-secondary" type="button">Import CSV</button>
+            <input id="csv-file-input" type="file" accept=".csv,text/csv" class="sr-only" aria-label="Import subscriptions CSV file" />
+            <button id="btn-export-audit-csv" class="btn btn-secondary" type="button">Export CSV</button>
+            <button id="btn-reset-data" class="btn btn-ghost" type="button">Reset sample data</button>
+          </div>
+        </div>
+
+        <div id="sub-form-panel" class="form-drawer" hidden>
+          <div class="form-drawer-header">
+            <h3 id="sub-form-title">Add Software Subscription</h3>
+          </div>
+          <form id="sub-form" class="form-grid" novalidate>
+            <input type="hidden" id="sub-edit-id" value="" />
+            <label class="form-field">
+              <span>Tool Name</span>
+              <input id="sub-name" name="name" type="text" autocomplete="off" required placeholder="e.g. Notion Plus…" />
+            </label>
+            <label class="form-field">
+              <span>Category</span>
+              <input id="sub-category" name="category" type="text" autocomplete="off" required placeholder="e.g. Knowledge Base…" />
+            </label>
+            <label class="form-field">
+              <span>Department</span>
+              <input id="sub-dept" name="department" type="text" autocomplete="off" required placeholder="e.g. Operations…" />
+            </label>
+            <label class="form-field">
+              <span>Licensed Seats</span>
+              <input id="sub-licensed" name="licensedSeats" type="number" min="1" step="1" required placeholder="20" />
+            </label>
+            <label class="form-field">
+              <span>Active Seats</span>
+              <input id="sub-active" name="activeSeats" type="number" min="0" step="1" required placeholder="15" />
+            </label>
+            <label class="form-field">
+              <span>Unit Cost / Seat (<span id="sub-currency-hint">USD</span>/mo)</span>
+              <input id="sub-unit-cost" name="unitCost" type="number" min="0" step="0.01" required placeholder="12.50" />
+            </label>
+            <label class="form-field">
+              <span>Next Renewal Date</span>
+              <input id="sub-renewal" name="renewalDate" type="date" required />
+            </label>
+            <label class="form-field form-field-wide">
+              <span>Audit Finding / Action Note</span>
+              <input id="sub-notes" name="notes" type="text" autocomplete="off" placeholder="e.g. 5 seats belong to contractors offboarded in Q4…" />
+            </label>
+            <div class="form-actions">
+              <button id="btn-save-sub" class="btn btn-primary" type="submit">Save subscription</button>
+              <button id="btn-cancel-sub" class="btn btn-ghost" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-label="SaaS subscription audit table">
+            <thead>
+              <tr>
+                <th>Software Tool</th>
+                <th>Department</th>
+                <th>Seats (Active / Paid)</th>
+                <th>Monthly Spend</th>
+                <th>Recoverable Waste</th>
+                <th>Renewal</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body"></tbody>
+          </table>
+          <div id="audit-empty-state" class="empty-state" hidden>
+            No subscriptions match your current filters. Clear your search filter or add a new subscription row.
+          </div>
+        </div>
+      </article>
+
+      <article class="sheet-card">
+        <div class="sheet-header-row">
+          <div>
+            <h2>Department Spend vs. Recoverable Waste</h2>
+            <p class="sheet-subtitle">Compare active monthly software spend against recoverable idle seat cost by business unit.</p>
+          </div>
+        </div>
+        <div id="dept-spend-chart" class="chart-container" aria-label="Department software spend breakdown chart"></div>
+      </article>
+    </section>
+
+    <!-- PANEL 2: IT ASSET REGISTER -->
+    <section id="panel-assets" class="tab-panel" role="tabpanel" aria-labelledby="tab-assets" hidden>
+      <div class="kpi-grid" aria-label="Hardware asset register summary metrics">
+        <article class="metric-card">
+          <span class="metric-label">Tracked IT Assets</span>
+          <strong id="kpi-total-assets" class="metric-value">0</strong>
+          <span class="metric-note">Laptops, monitors, network &amp; MFA gear</span>
+        </article>
+        <article class="metric-card metric-card-alert">
+          <span class="metric-label">Pending Offboarding Reclaim</span>
+          <strong id="kpi-offboarding-reclaims" class="metric-value text-danger">0</strong>
+          <span class="metric-note">Devices held by departed staff</span>
+        </article>
+        <article class="metric-card metric-card-warn">
+          <span class="metric-label">Warranty At Risk</span>
+          <strong id="kpi-warranty-risk" class="metric-value text-warn">0</strong>
+          <span class="metric-note">Expiring soon or out of SLA</span>
+        </article>
+        <article class="metric-card metric-card-good">
+          <span class="metric-label">Total Register Value</span>
+          <strong id="kpi-hardware-value" class="metric-value">$0</strong>
+          <span class="metric-note">Estimated replacement asset book</span>
+        </article>
+      </div>
+
+      <article class="sheet-card">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <label class="field-compact">
+              <span class="sr-only">Search hardware assets</span>
+              <input id="asset-search" name="assetSearch" type="search" autocomplete="off" placeholder="Search asset tag, model, or assignee…" />
+            </label>
+            <label class="field-compact">
+              <span class="sr-only">Filter assets by status</span>
+              <select id="asset-status-filter" name="assetStatus">
+                <option value="all">All Statuses</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Stock">In Stock</option>
+                <option value="Offboarding Reclaim">Offboarding Reclaim</option>
+                <option value="Warranty Expiring">Warranty Expiring</option>
+                <option value="In Repair">In Repair</option>
+              </select>
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-toggle-add-asset" class="btn btn-primary" type="button">Register asset</button>
+            <button id="btn-export-assets-csv" class="btn btn-secondary" type="button">Export register CSV</button>
+          </div>
+        </div>
+
+        <div id="asset-form-panel" class="form-drawer" hidden>
+          <div class="form-drawer-header">
+            <h3>Register IT Hardware Asset</h3>
+          </div>
+          <form id="asset-form" class="form-grid" novalidate>
+            <label class="form-field">
+              <span>Asset Tag</span>
+              <input id="asset-tag" name="tag" type="text" autocomplete="off" required placeholder="IT-LAP-025…" />
+            </label>
+            <label class="form-field">
+              <span>Device Model</span>
+              <input id="asset-name" name="deviceName" type="text" autocomplete="off" required placeholder="Lenovo ThinkPad T14 Gen 4…" />
+            </label>
+            <label class="form-field">
+              <span>Category</span>
+              <select id="asset-category" name="category">
+                <option value="Laptop">Laptop</option>
+                <option value="Monitor">Monitor</option>
+                <option value="Network">Network</option>
+                <option value="Mobile / MFA">Mobile / MFA</option>
+                <option value="Peripheral">Peripheral</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Assignee / Location</span>
+              <input id="asset-assignee" name="assignee" type="text" autocomplete="off" required placeholder="Staff member or stockroom shelf…" />
+            </label>
+            <label class="form-field">
+              <span>Department</span>
+              <input id="asset-dept" name="department" type="text" autocomplete="off" required placeholder="IT Operations…" />
+            </label>
+            <label class="form-field">
+              <span>Lifecycle Status</span>
+              <select id="asset-status" name="status">
+                <option value="Assigned">Assigned</option>
+                <option value="In Stock">In Stock</option>
+                <option value="Offboarding Reclaim">Offboarding Reclaim</option>
+                <option value="Warranty Expiring">Warranty Expiring</option>
+                <option value="In Repair">In Repair</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Warranty End Date</span>
+              <input id="asset-warranty" name="warrantyDate" type="date" required />
+            </label>
+            <label class="form-field">
+              <span>Purchase Value (<span id="asset-currency-hint">USD</span>)</span>
+              <input id="asset-value" name="value" type="number" min="0" step="1" required placeholder="1100" />
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Add to register</button>
+              <button id="btn-cancel-asset" class="btn btn-ghost" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-label="IT hardware asset register">
+            <thead>
+              <tr>
+                <th>Asset Tag</th>
+                <th>Device</th>
+                <th>Assignee &amp; Dept</th>
+                <th>Status</th>
+                <th>Warranty</th>
+                <th>Book Value</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="asset-table-body"></tbody>
+          </table>
+          <div id="asset-empty-state" class="empty-state" hidden>
+            No IT assets match the current filter. Adjust the status selector or register a new device.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- PANEL 3: FINANCE BRIEF & RENEWAL RADAR -->
+    <section id="panel-brief" class="tab-panel" role="tabpanel" aria-labelledby="tab-brief" hidden>
+      <div class="brief-layout">
+        <article class="sheet-card">
+          <div class="sheet-header-row">
+            <div>
+              <h2>90-Day Renewal Radar</h2>
+              <p class="sheet-subtitle">Upcoming software renewals ranked by urgency and idle-seat adjustment opportunity.</p>
+            </div>
+          </div>
+          <div id="renewal-radar-list" class="radar-list"></div>
+        </article>
+
+        <article class="sheet-card">
+          <div class="sheet-header-row brief-header-actions">
+            <div>
+              <h2>Executive Finance Cost-Recovery Brief</h2>
+              <p class="sheet-subtitle">Ready to paste into an email, budget deck, or print cleanly to PDF.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="btn-copy-brief" class="btn btn-primary" type="button">Copy Finance brief</button>
+              <button id="btn-download-brief" class="btn btn-secondary" type="button">Download Markdown</button>
+              <button id="btn-print-brief" class="btn btn-secondary" type="button">Print / Save PDF</button>
+            </div>
+          </div>
+          <pre id="finance-brief-preview" class="brief-document"></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 4: HOW TO USE -->
+    <section id="panel-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <article class="sheet-card guide-intro-card">
+        <h2>How to Use This Studio in 2 Minutes</h2>
+        <p class="guide-lead">
+          Software renewals silently eat budget when departing employees keep active seats, and laptops disappear when offboarding lives in disconnected spreadsheets. This tool turns those raw counts into clean cost-recovery actions and a Finance-ready budget brief directly in your browser.
+        </p>
+
+        <div class="guide-steps">
+          <div class="guide-step">
+            <span class="step-index">1</span>
+            <h3>Audit Software Seats</h3>
+            <p>Open <strong>License Audit</strong>, review the sample SME tool stack (or import your own CSV), and compare paid seats against active users. Click <strong>Reclaim unused</strong> on any row with idle seats to watch annual savings update immediately.</p>
+          </div>
+          <div class="guide-step">
+            <span class="step-index">2</span>
+            <h3>Clear Hardware Reclaims</h3>
+            <p>Switch to <strong>Asset Register</strong> to flag laptops still held by departed staff or nearing warranty expiration. Once collected, click <strong>Mark reclaimed</strong> to return the unit to available stock for the next new hire.</p>
+          </div>
+          <div class="guide-step">
+            <span class="step-index">3</span>
+            <h3>Send the Finance Brief</h3>
+            <p>Switch currency (`USD`, `NGN`, `GBP`, or `EUR`) at the top right, open <strong>Finance Brief</strong>, check the 90-day Renewal Radar, and copy or export your summarized budget brief for CFO or leadership review.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="sheet-card">
+        <h2>Plain-English Glossary</h2>
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <h4>Seat Utilization</h4>
+            <p>The percentage of paid software licenses actively used in the last 30 to 45 days. Anything under 75% signals tier downsizing or seat reclamation before renewal.</p>
+          </div>
+          <div class="glossary-item">
+            <h4>Idle / Zombie License</h4>
+            <p>A paid seat assigned to a former employee, an unused service account, or someone who only needs a free viewer tier instead of a full creator license.</p>
+          </div>
+          <div class="glossary-item">
+            <h4>Annualized Recovery</h4>
+            <p>Monthly idle seat waste multiplied by 12 months. Even trimming 10 unused seats across 3 tools often frees up thousands of dollars in annual operating budget.</p>
+          </div>
+          <div class="glossary-item">
+            <h4>Offboarding Reclaim</h4>
+            <p>Recovering company laptops, monitors, and security keys when a staff member exits so IT can reassign wiped hardware instead of buying new units unnecessarily.</p>
+          </div>
+        </div>
+
+        <div class="guide-cta-row">
+          <button id="guide-go-audit" class="btn btn-primary" type="button">Open License Audit</button>
+          <button id="guide-go-assets" class="btn btn-secondary" type="button">Inspect Asset Register</button>
+          <button id="guide-go-brief" class="btn btn-secondary" type="button">View Finance Brief</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Built by <strong>Ifeoluwa Aluko</strong> for IT Operations &amp; Finance Governance. Runs locally in your browser with no external data uploads.</span>
+      <nav class="footer-links" aria-label="Author links">
+        <a href="https://github.com/ifecode" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ifeoluwa-aluko" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Ifecode/saas-spend-it-asset-auditor" target="_blank" rel="noopener noreferrer">Repository</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>
